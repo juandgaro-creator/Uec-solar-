@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Solar | Universidad Externado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --ue-green: #00843D; --ue-gold: #B29600; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); }
+        .btn-grad { background: linear-gradient(135deg, #00843D 0%, #00632e 100%); transition: 0.3s; }
+        .btn-grad:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,132,61,0.2); }
+        .card-game:hover { border-color: var(--ue-green); transform: scale(1.02); }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden animate-bounce">
+        <div class="glass bg-white/90 px-6 py-3 rounded-2xl shadow-2xl border-l-4 border-green-500 flex items-center gap-3">
+            <i data-lucide="check-circle" class="text-green-500"></i>
+            <span id="toast-msg" class="text-sm font-bold"></span>
+        </div>
+    </div>
+
+    <div id="app" class="max-w-md mx-auto min-h-screen flex flex-col">
+        
+        <div id="login-screen" class="flex-1 flex flex-col justify-center p-8">
+            <div class="glass p-8 rounded-[2.5rem] shadow-2xl text-center">
+                <div class="mb-6 inline-block p-4 bg-emerald-50 rounded-3xl">
+                    <img src="https://www.uexternado.edu.co/wp-content/uploads/2016/11/Logo-Externado-Circular.png" class="w-20 h-20 object-contain" alt="Externado Logo">
+                </div>
+                <h1 class="text-3xl font-black text-gray-900 tracking-tight">El Solar <span class="text-emerald-600">App</span></h1>
+                <p class="text-gray-500 text-sm mb-8 italic">Exclusivo para la comunidad Externadista</p>
+                
+                <input type="email" id="email" placeholder="usuario@uexternado.edu.co" 
+                    class="w-full p-4 rounded-2xl border-none bg-gray-100 mb-4 focus:ring-2 focus:ring-emerald-500 transition-all outline-none">
+                
+                <button onclick="handleLogin()" class="w-full btn-grad text-white py-4 rounded-2xl font-bold shadow-lg">
+                    Entrar ahora
+                </button>
+            </div>
+        </div>
+
+        <div id="main-screen" class="hidden flex-1 p-6">
+            <div class="flex justify-between items-center mb-10">
+                <div>
+                    <h2 class="text-2xl font-extrabold" id="welcome-text">¡Hola!</h2>
+                    <p class="text-gray-500 text-xs font-bold uppercase tracking-widest">Zona de Juegos Externado</p>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700">
+                    <i data-lucide="user"></i>
+                </div>
+            </div>
+
+            <div id="active-booking" class="hidden mb-8 p-5 rounded-[2rem] bg-black text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <p class="text-[10px] text-emerald-400 font-bold uppercase mb-1">Tienes un turno activo</p>
+                    <h3 id="active-game-name" class="text-lg font-bold">Ping Pong</h3>
+                    <p id="active-game-time" class="text-xs opacity-70">Hoy a las 2:00 PM</p>
+                </div>
+                <i data-lucide="zap" class="absolute -right-4 -bottom-4 w-24 h-24 opacity-20 text-emerald-400"></i>
+            </div>
+
+            <h3 class="text-sm font-black mb-4 flex items-center gap-2">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> DISPONIBLES EN EL SOLAR
+            </h3>
+
+            <div class="grid grid-cols-1 gap-4 overflow-y-auto pb-20">
+                <div onclick="openBooking('Ping Pong', '🏓')" class="glass p-5 rounded-3xl flex items-center gap-5 card-game transition-custom cursor-pointer">
+                    <div class="text-3xl p-3 bg-white rounded-2xl shadow-sm">🏓</div>
+                    <div>
+                        <h4 class="font-bold">Ping Pong</h4>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase">Sesiones: 30 MIN</p>
+                    </div>
+                    <i data-lucide="plus-circle" class="ml-auto text-emerald-500"></i>
+                </div>
+                
+                <div onclick="openBooking('Xbox Series X', '🎮')" class="glass p-5 rounded-3xl flex items-center gap-5 card-game transition-custom cursor-pointer">
+                    <div class="text-3xl p-3 bg-white rounded-2xl shadow-sm">🎮</div>
+                    <div>
+                        <h4 class="font-bold">Xbox Series X</h4>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase">Sesiones: 60 MIN</p>
+                    </div>
+                    <i data-lucide="plus-circle" class="ml-auto text-emerald-500"></i>
+                </div>
+
+                <div onclick="openBooking('Juegos de Mesa', '🎲')" class="glass p-5 rounded-3xl flex items-center gap-5 card-game transition-custom cursor-pointer">
+                    <div class="text-3xl p-3 bg-white rounded-2xl shadow-sm">🎲</div>
+                    <div>
+                        <h4 class="font-bold">Mesa de Parqués/Uno</h4>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase">Sesiones: 45 MIN</p>
+                    </div>
+                    <i data-lucide="plus-circle" class="ml-auto text-emerald-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="booking-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden flex items-end">
+            <div class="w-full bg-white rounded-t-[3rem] p-10 animate-slide-up">
+                <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-8"></div>
+                <h2 id="modal-title" class="text-2xl font-black mb-2">Reservar</h2>
+                <p class="text-gray-500 text-sm mb-8">Selecciona tu franja horaria para hoy.</p>
+                
+                <div class="grid grid-cols-2 gap-3 mb-8">
+                    <button onclick="selectTime(this)" class="time-btn p-4 rounded-2xl border-2 border-gray-100 font-bold hover:bg-emerald-50 hover:border-emerald-500">10:00 AM</button>
+                    <button onclick="selectTime(this)" class="time-btn p-4 rounded-2xl border-2 border-gray-100 font-bold hover:bg-emerald-50 hover:border-emerald-500">11:00 AM</button>
+                    <button onclick="selectTime(this)" class="time-btn p-4 rounded-2xl border-2 border-gray-100 font-bold hover:bg-emerald-50 hover:border-emerald-500">01:00 PM</button>
+                    <button onclick="selectTime(this)" class="time-btn p-4 rounded-2xl border-2 border-gray-100 font-bold hover:bg-emerald-50 hover:border-emerald-500">02:00 PM</button>
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="closeModal()" class="flex-1 py-4 font-bold text-gray-400">Cancelar</button>
+                    <button onclick="confirmBooking()" class="flex-[2] btn-grad text-white py-4 rounded-2xl font-bold">Confirmar Turno</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedGame = "";
+        let selectedTimeVal = "";
+
+        function handleLogin() {
+            const email = document.getElementById('email').value;
+            if(email.includes('@uexternado.edu.co')) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-screen').classList.remove('hidden');
+                document.getElementById('welcome-text').innerText = "¡Hola, " + email.split('@')[0] + "!";
+                showToast("Sesión iniciada correctamente");
+            } else {
+                alert("Por favor usa tu correo del Externado");
+            }
+        }
+
+        function openBooking(game, icon) {
+            selectedGame = game;
+            document.getElementById('modal-title').innerText = icon + " Reservar " + game;
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        function selectTime(btn) {
+            document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('bg-emerald-500', 'text-white', 'border-emerald-500'));
+            btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+            selectedTimeVal = btn.innerText;
+        }
+
+        function confirmBooking() {
+            if(!selectedTimeVal) return alert("Selecciona una hora");
+            
+            closeModal();
+            document.getElementById('active-booking').classList.remove('hidden');
+            document.getElementById('active-game-name').innerText = selectedGame;
+            document.getElementById('active-game-time').innerText = "Hoy a las " + selectedTimeVal;
+            showToast("¡Turno reservado con éxito!");
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
